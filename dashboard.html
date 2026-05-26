@@ -1,0 +1,948 @@
+# Vox Fidelium — Page d’Accueil Complète
+
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vox Fidelium | Média Catholique</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f5fbff;
+    color:#0A1931;
+    overflow-x:hidden;
+}
+
+/* ================= LOADER ================= */
+.loader{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    background:linear-gradient(135deg,#0A1931,#102b52,#4DA8FF);
+    z-index:99999;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    animation:fadeOut 1s ease forwards;
+    animation-delay:3s;
+}
+
+.loader-logo{
+    font-size:4rem;
+    color:white;
+    margin-bottom:20px;
+    animation:pulse 2s infinite;
+}
+
+.loader h1{
+    color:white;
+    font-size:3rem;
+    font-weight:800;
+    letter-spacing:2px;
+}
+
+.loader p{
+    color:#d8ebff;
+    margin-top:10px;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.1);}
+    100%{transform:scale(1);}
+}
+
+@keyframes fadeOut{
+    to{
+        opacity:0;
+        visibility:hidden;
+    }
+}
+
+/* ================= NAVBAR ================= */
+header{
+    width:100%;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:1000;
+    background:rgba(255,255,255,0.9);
+    backdrop-filter:blur(10px);
+    box-shadow:0 2px 10px rgba(0,0,0,0.05);
+}
+
+nav{
+    width:92%;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 0;
+    gap:20px;
+}
+
+.logo{
+    font-size:1.5rem;
+    font-weight:800;
+    color:#0A1931;
+}
+
+.logo span{
+    color:#4DA8FF;
+}
+
+nav ul{
+    display:flex;
+    align-items:center;
+    list-style:none;
+    gap:12px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#0A1931;
+    font-weight:500;
+    font-size:0.82rem;
+    white-space:nowrap;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#4DA8FF;
+}
+
+.nav-btn{
+    padding:10px 14px;
+    background:#4DA8FF;
+    color:white;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    font-weight:600;
+    font-size:0.8rem;
+    transition:0.3s;
+}
+
+.nav-btn:hover{
+    transform:translateY(-3px);
+    background:#0A1931;
+}
+
+/* ================= HERO ================= */
+.hero{
+    width:100%;
+    min-height:100vh;
+    background:
+    linear-gradient(rgba(10,25,49,0.7),rgba(10,25,49,0.8)),
+    url('https://images.unsplash.com/photo-1504052434569-70ad5836ab65?q=80&w=1974&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+    padding:120px 20px;
+}
+
+.hero-content{
+    max-width:900px;
+    animation:heroAnimation 1.5s ease;
+}
+
+.hero-content h1{
+    font-size:4rem;
+    line-height:1.2;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    font-size:1.2rem;
+    color:#d8ebff;
+    margin-bottom:40px;
+}
+
+.hero-buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.hero-btn{
+    padding:15px 30px;
+    border-radius:40px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.4s;
+}
+
+.primary-btn{
+    background:#4DA8FF;
+    color:white;
+}
+
+.secondary-btn{
+    border:2px solid white;
+    color:white;
+}
+
+.hero-btn:hover{
+    transform:translateY(-5px);
+}
+
+@keyframes heroAnimation{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ================= SECTION ================= */
+section{
+    padding:100px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title h2{
+    font-size:2.8rem;
+    color:#0A1931;
+    margin-bottom:15px;
+}
+
+.section-title p{
+    color:#5f6d7e;
+}
+
+/* ================= FEATURES ================= */
+.features{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:30px;
+}
+
+.feature-card{
+    background:white;
+    border-radius:25px;
+    padding:40px 30px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.06);
+    transition:0.4s;
+}
+
+.feature-card:hover{
+    transform:translateY(-10px);
+}
+
+.feature-card i{
+    width:80px;
+    height:80px;
+    line-height:80px;
+    background:#4DA8FF;
+    color:white;
+    border-radius:50%;
+    font-size:2rem;
+    margin-bottom:25px;
+}
+
+.feature-card h3{
+    margin-bottom:15px;
+}
+
+.feature-card p{
+    color:#5f6d7e;
+    font-size:0.95rem;
+}
+
+/* ================= NEWS ================= */
+.news-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+.news-card{
+    background:white;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    transition:0.4s;
+}
+
+.news-card:hover{
+    transform:translateY(-8px);
+}
+
+.news-card img{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+}
+
+.news-content{
+    padding:25px;
+}
+
+.news-content h3{
+    margin-bottom:12px;
+}
+
+.news-content p{
+    color:#5f6d7e;
+    margin-bottom:15px;
+}
+
+.read-more{
+    text-decoration:none;
+    color:#4DA8FF;
+    font-weight:600;
+}
+
+/* ================= LIVE SECTION ================= */
+.live-section{
+    background:linear-gradient(135deg,#0A1931,#102b52);
+    color:white;
+    border-radius:30px;
+}
+
+.live-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:40px;
+    align-items:center;
+}
+
+.live-card{
+    background:rgba(255,255,255,0.08);
+    padding:40px;
+    border-radius:25px;
+    backdrop-filter:blur(10px);
+}
+
+.live-card h3{
+    font-size:2rem;
+    margin-bottom:15px;
+}
+
+.live-card p{
+    color:#d8ebff;
+    margin-bottom:20px;
+}
+
+.live-btn{
+    display:inline-block;
+    padding:14px 25px;
+    background:#4DA8FF;
+    color:white;
+    text-decoration:none;
+    border-radius:30px;
+    font-weight:600;
+}
+
+/* ================= PRAYER ================= */
+.prayer-box{
+    background:white;
+    border-radius:30px;
+    padding:60px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.prayer-box i{
+    font-size:4rem;
+    color:#4DA8FF;
+    margin-bottom:20px;
+}
+
+.prayer-box h3{
+    font-size:2rem;
+    margin-bottom:20px;
+}
+
+.prayer-box p{
+    color:#5f6d7e;
+    max-width:700px;
+    margin:auto;
+    line-height:1.8;
+}
+
+/* ================= FOOTER ================= */
+footer{
+    background:#0A1931;
+    color:white;
+    padding:70px 8% 30px;
+}
+
+.footer-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:40px;
+    margin-bottom:40px;
+}
+
+.footer-box h3{
+    margin-bottom:20px;
+}
+
+.footer-box p,
+.footer-box a{
+    color:#d8ebff;
+    text-decoration:none;
+    line-height:2;
+}
+
+.socials{
+    display:flex;
+    gap:15px;
+    margin-top:20px;
+}
+
+.socials a{
+    width:45px;
+    height:45px;
+    background:#4DA8FF;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    transition:0.3s;
+}
+
+.socials a:hover{
+    transform:translateY(-5px);
+}
+
+.footer-bottom{
+    text-align:center;
+    border-top:1px solid rgba(255,255,255,0.1);
+    padding-top:20px;
+    color:#9bb5d1;
+}
+
+/* ================= ANIMATION ================= */
+.hidden{
+    opacity:0;
+    transform:translateY(50px);
+    transition:all 1s ease;
+}
+
+.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:900px){
+
+nav ul{
+    display:none;
+}
+
+.hero-content h1{
+    font-size:2.7rem;
+}
+
+.section-title h2{
+    font-size:2.2rem;
+}
+
+.prayer-box{
+    padding:40px 25px;
+}
+
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader">
+    <div class="loader-logo">
+        <i class="fa-solid fa-cross"></i>
+    </div>
+    <h1>Vox Fidelium</h1>
+    <p>La voix des fidèles du monde entier</p>
+</div>
+
+<!-- HEADER -->
+<header>
+    <nav>
+        <div class="logo">Vox <span>Fidelium</span></div>
+
+        <ul>
+            <li><a href="#">Accueil</a></li>
+            <li><a href="#news">Actualités</a></li>
+            <li><a href="#downloads">Téléchargements</a></li>
+            <li><a href="#live">Web TV & Radio</a></li>
+            <li><a href="#prayer">Prières</a><br>
+            <a href="#downloads">Téléchargements</a></li>
+            <li><a href="#footer">Contact</a></li>
+        </ul>
+
+        <button class="nav-btn">Connexion / Inscription</button>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Le Média Catholique Moderne Du Monde</h1>
+
+        <p>
+            Découvrez les actualités catholiques, les prières,
+            les enseignements, la Web TV et la radio chrétienne
+            dans une plateforme spirituelle moderne.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#news" class="hero-btn primary-btn">Explorer</a>
+            <a href="#live" class="hero-btn secondary-btn">Regarder en Direct</a>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section>
+
+    <div class="section-title hidden">
+        <h2>Nos Services</h2>
+        <p>Une plateforme catholique numérique complète</p>
+    </div>
+
+    <div class="features">
+
+        <div class="feature-card hidden">
+            <i class="fa-solid fa-newspaper"></i>
+            <h3>Actualités</h3>
+            <p>
+                Informez-vous sur toutes les actualités catholiques du monde.
+            </p>
+        </div>
+
+        <div class="feature-card hidden">
+            <i class="fa-solid fa-tv"></i>
+            <h3>Web TV</h3>
+            <p>
+                Suivez les programmes religieux et les directs spirituels.
+            </p>
+        </div>
+
+        <div class="feature-card hidden">
+            <i class="fa-solid fa-radio"></i>
+            <h3>Radio</h3>
+            <p>
+                Écoutez les prières, louanges et enseignements audio.
+            </p>
+        </div>
+
+        <div class="feature-card hidden">
+            <i class="fa-solid fa-hands-praying"></i>
+            <h3>Prières</h3>
+            <p>
+                Retrouvez les prières quotidiennes et méditations chrétiennes.
+            </p>
+        </div>
+
+        <div class="feature-card hidden">
+            <i class="fa-solid fa-download"></i>
+            <h3>Téléchargements</h3>
+            <p>
+                Téléchargez chants catholiques, vidéos et contenus spirituels.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- NEWS -->
+<section id="news">
+
+    <div class="section-title hidden">
+        <h2>Dernières Actualités</h2>
+        <p>Les nouvelles catholiques récentes</p>
+    </div>
+
+    <div class="news-grid">
+
+        <div class="news-card hidden">
+            <img src="https://images.unsplash.com/photo-1514894786527-4d36d1e4185f?q=80&w=2070&auto=format&fit=crop" alt="">
+            <div class="news-content">
+                <h3>Le Vatican annonce une nouvelle rencontre mondiale</h3>
+                <p>
+                    Découvrez les grandes activités spirituelles organisées cette année.
+                </p>
+                <a href="#" class="read-more">Lire plus</a>
+            </div>
+        </div>
+
+        <div class="news-card hidden">
+            <img src="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?q=80&w=2074&auto=format&fit=crop" alt="">
+            <div class="news-content">
+                <h3>La foi chrétienne à l’ère du numérique</h3>
+                <p>
+                    Comment les médias modernes participent à l’évangélisation.
+                </p>
+                <a href="#" class="read-more">Lire plus</a>
+            </div>
+        </div>
+
+        <div class="news-card hidden">
+            <img src="https://images.unsplash.com/photo-1507692049790-de58290a4334?q=80&w=2070&auto=format&fit=crop" alt="">
+            <div class="news-content">
+                <h3>Des milliers de fidèles réunis en prière</h3>
+                <p>
+                    Retour sur une grande célébration spirituelle internationale.
+                </p>
+                <a href="#" class="read-more">Lire plus</a>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- LIVE -->
+<section id="live">
+
+    <div class="live-section">
+
+        <div class="live-container">
+
+            <div class="live-card hidden">
+                <h3>📺 Vox TV Live</h3>
+                <p>
+                    Regardez les célébrations, messes et programmes spirituels en direct.
+                </p>
+                <a href="#" class="live-btn">Regarder Maintenant</a>
+            </div>
+
+            <div class="live-card hidden">
+                <h3>📻 Vox Radio Live</h3>
+                <p>
+                    Écoutez la radio catholique avec louanges, prières et enseignements.
+                </p>
+                <a href="#" class="live-btn">Écouter Maintenant</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PRAYER -->
+<section id="prayer">
+
+    <div class="prayer-box hidden">
+        <i class="fa-solid fa-dove"></i>
+        <h3>Prière du Jour</h3>
+
+        <p>
+            Seigneur, fais de nous des instruments de paix,
+            de foi et d’espérance. Que ta lumière éclaire le monde
+            entier et guide chaque fidèle vers ton amour éternel.
+            Amen.
+        </p>
+    </div>
+
+</section>
+
+<!-- DOWNLOAD SECTION -->
+<section id="downloads">
+
+    <div class="section-title hidden">
+        <h2>Téléchargements</h2>
+        <p>Chants catholiques, vidéos spirituelles et contenus religieux</p>
+    </div>
+
+    <div class="news-grid">
+
+        <div class="news-card hidden">
+            <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=2070&auto=format&fit=crop" alt="">
+            <div class="news-content">
+                <h3>Chants Catholiques</h3>
+                <p>
+                    Téléchargez des chants religieux, chorales et musiques chrétiennes.
+                </p>
+                <a href="#" class="read-more">Télécharger</a>
+            </div>
+        </div>
+
+        <div class="news-card hidden">
+            <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?q=80&w=2070&auto=format&fit=crop" alt="">
+            <div class="news-content">
+                <h3>Vidéos Spirituelles</h3>
+                <p>
+                    Accédez aux enseignements, documentaires et contenus catholiques.
+                </p>
+                <a href="#" class="read-more">Télécharger</a>
+            </div>
+        </div>
+
+        <div class="news-card hidden">
+            <img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?q=80&w=2070&auto=format&fit=crop" alt="">
+            <div class="news-content">
+                <h3>Podcasts & Prières Audio</h3>
+                <p>
+                    Écoutez et sauvegardez des prières et méditations audio.
+                </p>
+                <a href="#" class="read-more">Écouter</a>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- AUTH MODAL -->
+<div id="authModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:9999; justify-content:center; align-items:center;">
+
+    <div style="background:white; width:90%; max-width:420px; border-radius:25px; padding:40px; position:relative;">
+
+        <span id="closeModal" style="position:absolute; top:20px; right:20px; cursor:pointer; font-size:1.5rem;">×</span>
+
+        <h2 style="margin-bottom:25px; color:#0A1931;">Connexion / Inscription</h2>
+
+        <input type="email" placeholder="Adresse email" style="width:100%; padding:15px; margin-bottom:15px; border-radius:15px; border:1px solid #ddd;">
+
+        <input type="password" placeholder="Mot de passe" style="width:100%; padding:15px; margin-bottom:15px; border-radius:15px; border:1px solid #ddd;">
+
+        <button style="width:100%; padding:15px; border:none; background:#4DA8FF; color:white; border-radius:15px; font-weight:600; margin-bottom:15px;">
+            Se connecter
+        </button>
+
+        <button style="width:100%; padding:15px; border:none; background:#0A1931; color:white; border-radius:15px; font-weight:600;">
+            Créer un compte
+        </button>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer id="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-box">
+            <h3>Vox Fidelium</h3>
+            <p>
+                Média catholique moderne dédié à l’information,
+                la spiritualité et l’évangélisation numérique.
+            </p>
+
+            <div class="socials">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-box">
+            <h3>Navigation</h3>
+            <a href="#">Accueil</a><br>
+            <a href="#news">Actualités</a><br>
+            <a href="#live">Web TV</a><br>
+            <a href="#prayer">Prières</a>
+        </div>
+
+        <div class="footer-box">
+            <h3>Contact</h3>
+            <p>Email : contact@voxfidelium.com</p>
+            <p>Téléphone : +243 XXX XXX XXX</p>
+            <p>Kinshasa, RDC</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Vox Fidelium — Tous droits réservés.
+    </div>
+
+</footer>
+
+<!-- FIREBASE SDK -->
+<script type="module">
+
+// IMPORT FIREBASE
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+// CONFIG FIREBASE
+const firebaseConfig = {
+    apiKey: "VOTRE_API_KEY",
+    authDomain: "VOTRE_DOMAINE.firebaseapp.com",
+    projectId: "VOTRE_PROJECT_ID",
+    storageBucket: "VOTRE_BUCKET.appspot.com",
+    messagingSenderId: "XXXXXXXX",
+    appId: "XXXXXXXX"
+};
+
+// INITIALISATION
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+// CHAMPS AUTH
+const emailInput = document.querySelector('input[type="email"]');
+const passwordInput = document.querySelector('input[type="password"]');
+
+const loginBtn = document.querySelectorAll('#authModal button')[0];
+const registerBtn = document.querySelectorAll('#authModal button')[1];
+
+// INSCRIPTION
+registerBtn.addEventListener('click', async ()=>{
+
+    const email = emailInput.value;
+    const password = passwordInput.value;
+
+    try{
+
+        await createUserWithEmailAndPassword(auth,email,password);
+
+        alert('Compte créé avec succès !');
+
+    }
+    catch(error){
+        alert(error.message);
+    }
+
+});
+
+// CONNEXION
+loginBtn.addEventListener('click', async ()=>{
+
+    const email = emailInput.value;
+    const password = passwordInput.value;
+
+    try{
+
+        await signInWithEmailAndPassword(auth,email,password);
+
+        alert('Connexion réussie !');
+
+        window.location.href = 'dashboard.html';
+
+    }
+    catch(error){
+        alert(error.message);
+    }
+
+});
+
+// SESSION UTILISATEUR
+onAuthStateChanged(auth,(user)=>{
+
+    if(user){
+        console.log('Utilisateur connecté :', user.email);
+    }
+
+});
+
+window.logoutUser = async ()=>{
+    await signOut(auth);
+};
+
+</script>
+
+<!-- JAVASCRIPT -->
+<script>
+
+// ANIMATION AU SCROLL
+const observer = new IntersectionObserver((entries)=>{
+
+    entries.forEach((entry)=>{
+
+        if(entry.isIntersecting){
+            entry.target.classList.add('show');
+        }
+
+    });
+
+});
+
+const hiddenElements = document.querySelectorAll('.hidden');
+
+hiddenElements.forEach((el)=>observer.observe(el));
+
+
+// CHANGEMENT NAVBAR AU SCROLL
+window.addEventListener('scroll',()=>{
+
+    const header = document.querySelector('header');
+
+    if(window.scrollY > 50){
+        header.style.background = 'white';
+        header.style.boxShadow = '0 5px 15px rgba(0,0,0,0.08)';
+    }
+    else{
+        header.style.background = 'rgba(255,255,255,0.9)';
+        header.style.boxShadow = 'none';
+    }
+
+});
+
+// AUTH MODAL
+const authModal = document.getElementById('authModal');
+const authBtn = document.querySelector('.nav-btn');
+const closeModal = document.getElementById('closeModal');
+
+authBtn.addEventListener('click',()=>{
+    authModal.style.display = 'flex';
+});
+
+closeModal.addEventListener('click',()=>{
+    authModal.style.display = 'none';
+});
+
+window.addEventListener('click',(e)=>{
+    if(e.target === authModal){
+        authModal.style.display = 'none';
+    }
+});
+
+console.log('Vox Fidelium chargé avec succès !');
+
+</script>
+
+</body>
+</html>
+

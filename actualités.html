@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Actualités | Vox Fidelium</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f5fbff;
+    color:#0A1931;
+    overflow-x:hidden;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    background:rgba(255,255,255,0.95);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+    box-shadow:0 2px 15px rgba(0,0,0,0.05);
+}
+
+nav{
+    width:92%;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 0;
+}
+
+.logo{
+    font-size:1.5rem;
+    font-weight:800;
+}
+
+.logo span{
+    color:#4DA8FF;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:12px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#0A1931;
+    font-size:0.82rem;
+    font-weight:500;
+}
+
+nav ul li a:hover{
+    color:#4DA8FF;
+}
+
+.nav-btn{
+    padding:10px 16px;
+    border:none;
+    border-radius:30px;
+    background:#4DA8FF;
+    color:white;
+    cursor:pointer;
+    font-weight:600;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    width:100%;
+    min-height:60vh;
+
+    background:
+    linear-gradient(rgba(10,25,49,0.75),rgba(10,25,49,0.8)),
+    url('https://images.unsplash.com/photo-1504052434569-70ad5836ab65?q=80&w=1974&auto=format&fit=crop');
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+
+    padding:120px 20px 80px;
+}
+
+.hero-content{
+    max-width:800px;
+    color:white;
+}
+
+.hero-content h1{
+    font-size:3.8rem;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    color:#d8ebff;
+    line-height:1.9;
+}
+
+/* ================= MAIN ================= */
+
+.main-container{
+    width:92%;
+    margin:auto;
+    padding:70px 0;
+
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:35px;
+}
+
+/* ================= ARTICLES ================= */
+
+.section-title{
+    margin-bottom:35px;
+}
+
+.section-title h2{
+    font-size:2rem;
+    margin-bottom:10px;
+}
+
+.news-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.news-card{
+    background:white;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,0.06);
+    transition:0.4s;
+}
+
+.news-card:hover{
+    transform:translateY(-6px);
+}
+
+/* ================= SLIDER ================= */
+
+.image-slider{
+    position:relative;
+    width:100%;
+    height:220px;
+    overflow:hidden;
+}
+
+.image-slider img{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:0;
+    transition:1s;
+}
+
+.image-slider img.active{
+    opacity:1;
+}
+
+.news-content{
+    padding:20px;
+}
+
+.news-date{
+    color:#4DA8FF;
+    font-size:0.82rem;
+    margin-bottom:10px;
+    display:block;
+}
+
+.news-content h3{
+    font-size:1.1rem;
+    margin-bottom:12px;
+    line-height:1.5;
+}
+
+.news-content p{
+    color:#5f6d7e;
+    line-height:1.7;
+    font-size:0.92rem;
+}
+
+.more-text{
+    display:none;
+    margin-top:10px;
+}
+
+.read-btn{
+    display:inline-block;
+    margin-top:15px;
+    color:#4DA8FF;
+    font-weight:600;
+    text-decoration:none;
+}
+
+/* ================= ACTIONS ================= */
+
+.post-actions{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+
+.action-btn{
+    border:none;
+    background:#f1f7ff;
+    padding:9px 14px;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:0.85rem;
+    font-weight:600;
+}
+
+.action-btn:hover{
+    background:#4DA8FF;
+    color:white;
+}
+
+/* ================= COMMENTS ================= */
+
+.comments-box{
+    margin-top:18px;
+    display:none;
+}
+
+.comment-input-area{
+    display:flex;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.comment-input{
+    flex:1;
+    padding:12px;
+    border-radius:18px;
+    border:1px solid #ddd;
+    outline:none;
+}
+
+.send-btn{
+    border:none;
+    padding:10px 16px;
+    border-radius:18px;
+    background:#4DA8FF;
+    color:white;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.comment{
+    background:#f5fbff;
+    padding:12px;
+    border-radius:14px;
+    margin-top:10px;
+    font-size:0.9rem;
+}
+
+/* ================= VIDEO SECTION ================= */
+
+.video-section{
+    margin-top:70px;
+}
+
+.video-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.video-card{
+    background:white;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,0.06);
+}
+
+.video-card video{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.video-content{
+    padding:20px;
+}
+
+.video-content h3{
+    font-size:1rem;
+    margin-bottom:15px;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar-box{
+    background:white;
+    border-radius:22px;
+    padding:25px;
+    margin-bottom:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.05);
+}
+
+.sidebar-box h3{
+    margin-bottom:20px;
+}
+
+.categories a,
+.recent-post a{
+    display:block;
+    padding:10px 0;
+    text-decoration:none;
+    color:#0A1931;
+    border-bottom:1px solid #eee;
+}
+
+.categories a:hover,
+.recent-post a:hover{
+    color:#4DA8FF;
+}
+
+.event-card{
+    background:#f5fbff;
+    padding:15px;
+    border-radius:16px;
+    margin-bottom:15px;
+}
+
+.event-card p{
+    color:#5f6d7e;
+    margin-top:8px;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#0A1931;
+    color:white;
+    padding:70px 8% 30px;
+}
+
+.footer-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:40px;
+    margin-bottom:40px;
+}
+
+.footer-box h3{
+    margin-bottom:20px;
+}
+
+.footer-box p,
+.footer-box a{
+    color:#d8ebff;
+    text-decoration:none;
+    line-height:2;
+}
+
+.socials{
+    display:flex;
+    gap:15px;
+    margin-top:20px;
+}
+
+.socials a{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:#4DA8FF;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+.footer-bottom{
+    border-top:1px solid rgba(255,255,255,0.1);
+    padding-top:20px;
+    text-align:center;
+    color:#9bb5d1;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:950px){
+
+    .main-container{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:900px){
+
+    nav ul{
+        display:none;
+    }
+
+    .hero-content h1{
+        font-size:2.5rem;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+<nav>
+
+<div class="logo">
+Vox <span>Fidelium</span>
+</div>
+
+<ul>
+
+<li><a href="#">Accueil</a></li>
+<li><a href="#">Actualités</a></li>
+<li><a href="#">Téléchargements</a></li>
+<li><a href="#">Web TV & Radio</a></li>
+<li><a href="#">Prières</a></li>
+<li><a href="#">Contact</a></li>
+
+</ul>
+
+<button class="nav-btn">
+Connexion
+</button>
+
+</nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>
+Actualités Catholiques
+</h1>
+
+<p>
+Découvrez les dernières informations et événements du monde catholique.
+</p>
+
+</div>
+
+</section>
+
+<!-- MAIN -->
+
+<div class="main-container">
+
+<!-- LEFT -->
+
+<div>
+
+<div class="section-title">
+
+<h2>Derniers Articles</h2>
+
+</div>
+
+<div class="news-grid">
+
+<!-- ARTICLE 1 -->
+
+<div class="news-card">
+
+<div class="image-slider">
+
+<img class="active" src="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?q=80&w=2074&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1507692049790-de58290a4334?q=80&w=2070&auto=format&fit=crop">
+
+</div>
+
+<div class="news-content">
+
+<span class="news-date">20 Mai 2026</span>
+
+<h3>Le Vatican lance une nouvelle initiative</h3>
+
+<p>
+Une mission destinée aux jeunes catholiques du monde.
+</p>
+
+<p class="more-text">
+Projet mondial pour renforcer l’évangélisation numérique.
+</p>
+
+<a href="#" class="read-btn read-more">
+Lire plus
+</a>
+
+<div class="post-actions">
+
+<button class="action-btn like-btn">
+👍 <span>120</span>
+</button>
+
+<button class="action-btn comment-btn">
+💬 Commenter
+</button>
+
+<button class="action-btn">
+🔗 Partager
+</button>
+
+</div>
+
+<div class="comments-box">
+
+<div class="comment-input-area">
+
+<input type="text"
+class="comment-input"
+placeholder="Commentaire 😊">
+
+<button class="send-btn">
+Envoyer
+</button>
+
+</div>
+
+<div class="comments-list">
+
+<div class="comment">
+<strong>Marie :</strong>
+Magnifique 🙏
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ARTICLE 2 -->
+
+<div class="news-card">
+
+<div class="image-slider">
+
+<img class="active" src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?q=80&w=1974&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1490730141103-6cac27aaab94?q=80&w=1974&auto=format&fit=crop">
+
+</div>
+
+<div class="news-content">
+
+<span class="news-date">18 Mai 2026</span>
+
+<h3>Grande veillée de prière en Afrique</h3>
+
+<p>
+Des milliers de fidèles réunis à Kinshasa.
+</p>
+
+<p class="more-text">
+Une soirée de louange et de communion spirituelle.
+</p>
+
+<a href="#" class="read-btn read-more">
+Lire plus
+</a>
+
+<div class="post-actions">
+
+<button class="action-btn like-btn">
+👍 <span>88</span>
+</button>
+
+<button class="action-btn comment-btn">
+💬 Commenter
+</button>
+
+<button class="action-btn">
+🔗 Partager
+</button>
+
+</div>
+
+<div class="comments-box">
+
+<div class="comment-input-area">
+
+<input type="text"
+class="comment-input"
+placeholder="Commentaire 😊">
+
+<button class="send-btn">
+Envoyer
+</button>
+
+</div>
+
+<div class="comments-list"></div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ARTICLE 3 -->
+
+<div class="news-card">
+
+<div class="image-slider">
+
+<img class="active" src="https://images.unsplash.com/photo-1514894786527-4d36d1e4185f?q=80&w=2070&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1519491050282-cf00c82424b4?q=80&w=2070&auto=format&fit=crop">
+
+</div>
+
+<div class="news-content">
+
+<span class="news-date">15 Mai 2026</span>
+
+<h3>Les médias numériques au service de la foi</h3>
+
+<p>
+Les plateformes chrétiennes connaissent une forte croissance.
+</p>
+
+<p class="more-text">
+Les jeunes utilisent davantage les contenus numériques catholiques.
+</p>
+
+<a href="#" class="read-btn read-more">
+Lire plus
+</a>
+
+<div class="post-actions">
+
+<button class="action-btn like-btn">
+👍 <span>210</span>
+</button>
+
+<button class="action-btn comment-btn">
+💬 Commenter
+</button>
+
+<button class="action-btn">
+🔗 Partager
+</button>
+
+</div>
+
+<div class="comments-box">
+
+<div class="comment-input-area">
+
+<input type="text"
+class="comment-input"
+placeholder="Commentaire 😊">
+
+<button class="send-btn">
+Envoyer
+</button>
+
+</div>
+
+<div class="comments-list"></div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ARTICLE 4 -->
+
+<div class="news-card">
+
+<div class="image-slider">
+
+<img class="active" src="https://images.unsplash.com/photo-1461773518188-b3e86f98242f?q=80&w=2070&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?q=80&w=2128&auto=format&fit=crop">
+
+</div>
+
+<div class="news-content">
+
+<span class="news-date">13 Mai 2026</span>
+
+<h3>Nouvelle conférence chrétienne internationale</h3>
+
+<p>
+Des responsables religieux réunis autour de la jeunesse.
+</p>
+
+<p class="more-text">
+Plusieurs thèmes autour de l’éducation et la foi seront abordés.
+</p>
+
+<a href="#" class="read-btn read-more">
+Lire plus
+</a>
+
+<div class="post-actions">
+
+<button class="action-btn like-btn">
+👍 <span>65</span>
+</button>
+
+<button class="action-btn comment-btn">
+💬 Commenter
+</button>
+
+<button class="action-btn">
+🔗 Partager
+</button>
+
+</div>
+
+<div class="comments-box">
+
+<div class="comment-input-area">
+
+<input type="text"
+class="comment-input"
+placeholder="Commentaire 😊">
+
+<button class="send-btn">
+Envoyer
+</button>
+
+</div>
+
+<div class="comments-list"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- VIDEO SECTION -->
+
+<div class="video-section">
+
+<div class="section-title">
+
+<h2>Actualités en Vidéo</h2>
+
+</div>
+
+<div class="video-grid">
+
+<!-- VIDEO 1 -->
+
+<div class="video-card">
+
+<video controls>
+<source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+</video>
+
+<div class="video-content">
+
+<h3>Documentaire spécial Vatican</h3>
+
+<div class="post-actions">
+
+<button class="action-btn like-btn">
+👍 <span>320</span>
+</button>
+
+<button class="action-btn comment-btn">
+💬 Commenter
+</button>
+
+<button class="action-btn">
+🔗 Partager
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- VIDEO 2 -->
+
+<div class="video-card">
+
+<video controls>
+<source src="https://www.w3schools.com/html/movie.mp4" type="video/mp4">
+</video>
+
+<div class="video-content">
+
+<h3>Pèlerinage mondial des fidèles</h3>
+
+<div class="post-actions">
+
+<button class="action-btn like-btn">
+👍 <span>145</span>
+</button>
+
+<button class="action-btn comment-btn">
+💬 Commenter
+</button>
+
+<button class="action-btn">
+🔗 Partager
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- VIDEO 3 -->
+
+<div class="video-card">
+
+<video controls>
+<source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+</video>
+
+<div class="video-content">
+
+<h3>Interview d’un missionnaire catholique</h3>
+
+<div class="post-actions">
+
+<button class="action-btn like-btn">
+👍 <span>87</span>
+</button>
+
+<button class="action-btn comment-btn">
+💬 Commenter
+</button>
+
+<button class="action-btn">
+🔗 Partager
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- VIDEO 4 -->
+
+<div class="video-card">
+
+<video controls>
+<source src="https://www.w3schools.com/html/movie.mp4" type="video/mp4">
+</video>
+
+<div class="video-content">
+
+<h3>Veillée chrétienne internationale</h3>
+
+<div class="post-actions">
+
+<button class="action-btn like-btn">
+👍 <span>264</span>
+</button>
+
+<button class="action-btn comment-btn">
+💬 Commenter
+</button>
+
+<button class="action-btn">
+🔗 Partager
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- SIDEBAR -->
+
+<div>
+
+<div class="sidebar-box">
+
+<h3>Catégories</h3>
+
+<div class="categories">
+
+<a href="#">Église</a>
+<a href="#">Vatican</a>
+<a href="#">Prière</a>
+<a href="#">Mission</a>
+<a href="#">Jeunesse</a>
+
+</div>
+
+</div>
+
+<div class="sidebar-box">
+
+<h3>Articles récents</h3>
+
+<div class="recent-post">
+
+<a href="#">Nouvelle mission catholique</a>
+<a href="#">Les jeunes et la foi numérique</a>
+<a href="#">Grand concert spirituel</a>
+
+</div>
+
+</div>
+
+<div class="sidebar-box">
+
+<h3>Événements</h3>
+
+<div class="event-card">
+
+<h4>Grande conférence chrétienne</h4>
+
+<p>
+25 Juin 2026 — Rome
+</p>
+
+</div>
+
+<div class="event-card">
+
+<h4>Veillée mondiale</h4>
+
+<p>
+14 Juillet 2026 — Kinshasa
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="footer-container">
+
+<div class="footer-box">
+
+<h3>Vox Fidelium</h3>
+
+<p>
+Plateforme catholique moderne dédiée à l’évangélisation numérique.
+</p>
+
+<div class="socials">
+
+<a href="#"><i class="fab fa-facebook-f"></i></a>
+<a href="#"><i class="fab fa-youtube"></i></a>
+<a href="#"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-tiktok"></i></a>
+
+</div>
+
+</div>
+
+<div class="footer-box">
+
+<h3>Navigation</h3>
+
+<a href="#">Accueil</a><br>
+<a href="#">Téléchargements</a><br>
+<a href="#">Web TV</a><br>
+<a href="#">Prières</a>
+
+</div>
+
+<div class="footer-box">
+
+<h3>Contact</h3>
+
+<p>Email : contact@voxfidelium.com</p>
+<p>Kinshasa, RDC</p>
+
+</div>
+
+</div>
+
+<div class="footer-bottom">
+
+© 2026 Vox Fidelium — Tous droits réservés.
+
+</div>
+
+</footer>
+
+<script>
+
+/* ================= SLIDER ================= */
+
+const sliders = document.querySelectorAll('.image-slider');
+
+sliders.forEach(slider=>{
+
+    const images = slider.querySelectorAll('img');
+
+    let index = 0;
+
+    setInterval(()=>{
+
+        images[index].classList.remove('active');
+
+        index++;
+
+        if(index >= images.length){
+            index = 0;
+        }
+
+        images[index].classList.add('active');
+
+    },4000);
+
+});
+
+/* ================= READ MORE ================= */
+
+const readBtns = document.querySelectorAll('.read-more');
+
+readBtns.forEach(btn=>{
+
+    btn.addEventListener('click',(e)=>{
+
+        e.preventDefault();
+
+        const text = btn.parentElement.querySelector('.more-text');
+
+        if(text.style.display === 'block'){
+
+            text.style.display = 'none';
+            btn.innerText = 'Lire plus';
+
+        }else{
+
+            text.style.display = 'block';
+            btn.innerText = 'Réduire';
+
+        }
+
+    });
+
+});
+
+/* ================= LIKE ================= */
+
+const likeBtns = document.querySelectorAll('.like-btn');
+
+likeBtns.forEach(btn=>{
+
+    let liked = false;
+
+    let count = parseInt(btn.querySelector('span').innerText);
+
+    btn.addEventListener('click',()=>{
+
+        if(!liked){
+            count++;
+            liked = true;
+        }else{
+            count--;
+            liked = false;
+        }
+
+        btn.querySelector('span').innerText = count;
+
+    });
+
+});
+
+/* ================= COMMENTS ================= */
+
+const commentBtns = document.querySelectorAll('.comment-btn');
+
+commentBtns.forEach(btn=>{
+
+    btn.addEventListener('click',()=>{
+
+        const parent = btn.closest('.news-content');
+
+        if(parent){
+
+            const box = parent.querySelector('.comments-box');
+
+            if(box.style.display === 'block'){
+                box.style.display = 'none';
+            }else{
+                box.style.display = 'block';
+            }
+
+        }
+
+    });
+
+});
+
+/* ================= ADD COMMENT ================= */
+
+const sendBtns = document.querySelectorAll('.send-btn');
+
+sendBtns.forEach(btn=>{
+
+    btn.addEventListener('click',()=>{
+
+        const parent = btn.closest('.comments-box');
+
+        const input = parent.querySelector('.comment-input');
+
+        const commentsList = parent.querySelector('.comments-list');
+
+        if(input.value.trim() !== ''){
+
+            const comment = document.createElement('div');
+
+            comment.classList.add('comment');
+
+            comment.innerHTML = `
+            <strong>Utilisateur :</strong>
+            ${input.value}
+            `;
+
+            commentsList.prepend(comment);
+
+            input.value = '';
+
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
